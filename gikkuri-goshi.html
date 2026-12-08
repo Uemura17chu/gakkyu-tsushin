@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>ぎっくり腰って、どんなもの？｜やる気のタネ</title><link rel="stylesheet" href="issue37.css"><style>.readbox{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;padding:.65rem 0 1rem}.readbox button{font:inherit;font-weight:700;color:#182948;background:#fff4db;border:2px solid #dc9b45;border-radius:.7rem;padding:.4rem .8rem;cursor:pointer}.readbox button:focus-visible{outline:3px solid #fff;outline-offset:3px}.readbox p{margin:0;color:#f1f5ff;font-size:.9rem}</style></head>
+<body><header class="shell top"><a class="back" href="37-nx7m4q.html">第37号にもどる</a><h1>ぎっくり腰って、どんなもの？</h1><p>1分で読めるミニ解説</p><div class="readbox"><button type="button" id="read36">🔊 日本語で聞く</button><p id="read36-status" role="status"></p></div></header>
+<main class="shell">
+<section class="paper"><h2>急に腰が強く痛くなること</h2><p>「ぎっくり腰」は、急に強い腰の痛みが出たときに使われる呼び名です。正式な病名ではなく、同じような痛みでも原因は一つではありません。</p></section>
+<section class="paper"><h2>重いものを持ったときだけじゃない</h2><p>ものを持ち上げたときや、腰をひねったときに起こることがあります。きっかけがはっきりしないこともあります。</p><figure style="margin:1rem auto 0;max-width:44rem"><img src="gikkuri-squat-37.webp" width="1200" height="800" alt="ノートを拾おうとしゃがみ、急に痛んだ腰に手を当てる人" style="display:block;width:100%;height:auto;border-radius:1rem"><figcaption style="margin-top:.55rem;font-size:.9rem">しゃがんでノートを拾おうとした、その瞬間に腰がズキッ。</figcaption></figure></section>
+<section class="paper"><h2>強く痛むときは、がまんしない</h2><p>急に腰が強く痛くなったら、無理に動いたり運動を続けたりせず、家の人や先生に知らせましょう。いつもと違う強い痛みは、自己判断せず整形外科に相談してください。</p><p class="note">足がしびれる・足に力が入らない、熱がある、おしっこが出にくい・漏れるといった症状もある場合は、早めに大人に伝え、すぐに医療機関へ相談してください。</p></section>
+<section class="paper source"><h2>参考にした資料</h2><ul><li><a href="https://www.joa.or.jp/public/sick/condition/acute_low_back.html">日本整形外科学会「ぎっくり腰」</a></li><li><a href="https://www.joa.or.jp/public/sick/condition/lumbago.html">日本整形外科学会「腰痛」</a></li></ul><p>このページは一般的な説明で、診断をするものではありません。</p></section>
+</main><footer class="shell foot"><a class="back" href="37-nx7m4q.html">第37号にもどる</a></footer><script>
+(() => {
+  const button = document.getElementById('read36');
+  const status = document.getElementById('read36-status');
+  const synth = window.speechSynthesis;
+  let index = 0, run = 0, active = false, utterance = null;
+  const sections = [...document.querySelectorAll('main .paper:not(.source) h2, main .paper:not(.source) p')];
+  const texts = [document.querySelector('h1').textContent, ...sections.map(el => el.textContent.trim()), document.querySelector('.source > p').textContent.trim()].filter(Boolean);
+  function reset(message) {
+    run++;
+    active = false;
+    utterance = null;
+    button.textContent = '🔊 日本語で聞く';
+    status.textContent = message;
+  }
+  function stop(message = '') {
+    reset(message);
+    if (synth) synth.cancel();
+  }
+  function next(token) {
+    if (!active || token !== run) return;
+    if (index >= texts.length) { reset('読み上げが終わりました。'); return; }
+    const ja = synth.getVoices().filter(voice => /^ja(?:[-_]|$)/i.test(voice.lang));
+    const voice = ja.find(unit => unit.localService) || ja[0];
+    const line = new window.SpeechSynthesisUtterance(texts[index++]);
+    utterance = line;
+    line.lang = 'ja-JP';
+    line.rate = 0.92;
+    if (voice) line.voice = voice;
+    line.onend = () => next(token);
+    line.onerror = () => { if (active && token === run) reset('読み上げできませんでした。端末の音量や、日本語の読み上げ設定をご確認ください。'); };
+    try { synth.speak(line); } catch (_) { reset('この端末では読み上げできません。'); }
+  }
+  button.addEventListener('click', () => {
+    if (active) { stop('読み上げを止めました。'); return; }
+    if (!synth || typeof window.SpeechSynthesisUtterance !== 'function') {
+      status.textContent = 'このブラウザーでは読み上げを利用できません。SafariやChromeで開いてお試しください。';
+      return;
+    }
+    active = true;
+    index = 0;
+    button.textContent = '■ 読み上げを止める';
+    status.textContent = '読み上げ中…';
+    next(++run);
+  });
+  window.addEventListener('pagehide', () => { if (active) stop(); });
+})();
+</script></body></html>
