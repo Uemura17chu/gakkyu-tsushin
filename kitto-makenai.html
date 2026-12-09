@@ -34,7 +34,7 @@ audio{width:100%;display:block;margin-top:12px}
 <span id="play-label">▶ 絵をタップして聴く</span></button>
 <audio id="song" controls preload="none" src="./kitto-makenai.mp3" aria-label="きっと負けないの音声"></audio>
 <p id="message" role="status" hidden></p>
-<p class="credit">楽曲は音楽生成サービス「Suno」の有料プランで制作し、<a href="https://suno.com/terms" rel="noopener noreferrer">Sunoの利用規約</a>に基づいて掲載しています。イラストは創作で、実在の生徒を描いたものではありません。</p>
+<p class="credit">楽曲は音楽生成サービス「Suno」で制作し、<a href="https://suno.com/terms" rel="noopener noreferrer">Sunoの利用規約</a>に基づいて掲載しています。イラストは創作で、実在の生徒を描いたものではありません。</p>
 </main><script>
 const song=document.getElementById('song'), button=document.getElementById('play'), label=document.getElementById('play-label'), message=document.getElementById('message');
 function sync(){ label.textContent=song.paused?'▶ 絵をタップして聴く':'⏸ 絵をタップして一時停止'; }
