@@ -25,7 +25,7 @@ audio{width:100%;display:block;margin-top:12px}
 </style>
 </head>
 <body><main>
-<a class="back" href="./#class-song">← 学級通信の一覧へ</a>
+<a class="back" href="./teacher-42-career.html#class-song">← 第42号へ戻る</a>
 <p class="eyebrow">やる気のタネ・クラスの歌</p>
 <h1>きっと負けない</h1>
 <p class="intro">夢に向かう一人ひとりへ。卒業の日まで、この教室で過ごす仲間を思って作った歌です。</p>
@@ -44,4 +44,3 @@ song.addEventListener('playing',()=>{message.hidden=true;});
 song.addEventListener('error',fail);
 button.addEventListener('click',()=>{message.hidden=true;if(song.paused){song.play().catch(error=>{if(error.name!=='AbortError')fail();});}else{song.pause();}});
 </script></body></html>
-
