@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>学級通信 第47号｜スマホでひと文字、お正月の漢字</title>
+<style>
+:root{--ink:#222;--line:#c9bfd8;--purple:#6a3fa0;--bg:#fbf8f1}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;line-height:1.75}
+main{max-width:560px;margin:0 auto;padding:16px 16px calc(32px + env(safe-area-inset-bottom))}
+.tag{display:inline-block;background:var(--purple);color:#fff;font-size:.8rem;padding:2px 10px;border-radius:999px;letter-spacing:.05em}
+h1{font-size:1.35rem;line-height:1.45;margin:.5em 0 .6em}
+p{margin:0 0 .9em;font-size:1rem}
+.try{background:#fff;border:2px solid var(--line);border-radius:16px;padding:14px;margin:18px 0}
+.picks{display:flex;gap:10px;justify-content:center;margin-bottom:10px}
+.pick{flex:1;max-width:120px;border:2px solid var(--line);background:#fff;border-radius:12px;padding:6px 0 4px;font:inherit;cursor:pointer;color:var(--ink)}
+.pick b{display:block;font-size:1.9rem;line-height:1.2;font-family:"UD Digi Kyokasho N-R","UD デジタル 教科書体 N-R","YuKyokasho","Klee","Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-weight:normal}
+.pick span{font-size:.8rem}
+.pick[aria-pressed="true"]{border-color:var(--purple);background:#f3ecfb;box-shadow:0 0 0 2px var(--purple) inset}
+.yomi{text-align:center;font-size:1.05rem;margin:4px 0 10px}
+.yomi strong{color:var(--purple);font-size:1.25rem}
+.boxwrap{position:relative;width:100%;max-width:min(420px,72vh);margin:0 auto;aspect-ratio:1/1}
+.boxwrap>*{position:absolute;inset:0;width:100%;height:100%}
+.guide{border:3px solid #8a7aa6;border-radius:6px;background:
+ linear-gradient(to right,transparent calc(50% - 1px),#d9cfe6 calc(50% - 1px),#d9cfe6 calc(50% + 1px),transparent calc(50% + 1px)),
+ linear-gradient(to bottom,transparent calc(50% - 1px),#d9cfe6 calc(50% - 1px),#d9cfe6 calc(50% + 1px),transparent calc(50% + 1px)),#fffdf8}
+.sample{display:flex;align-items:center;justify-content:center;color:rgba(106,63,160,.16);font-family:"UD Digi Kyokasho N-R","UD デジタル 教科書体 N-R","YuKyokasho","Klee","Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;line-height:1;pointer-events:none;user-select:none;-webkit-user-select:none}
+.sample.off{visibility:hidden}
+canvas{touch-action:none;cursor:crosshair;border-radius:6px}
+.btns{display:flex;gap:10px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.btns button{font:inherit;font-size:1rem;padding:10px 18px;border-radius:999px;border:2px solid var(--purple);background:#fff;color:var(--purple);cursor:pointer;min-width:120px}
+.btns button.main{background:var(--purple);color:#fff}
+.note{font-size:.85rem;color:#555;text-align:center;margin:8px 0 0}
+footer{font-size:.85rem;color:#555;border-top:1px solid #ddd;padding-top:12px}
+</style>
+</head>
+<body>
+<main>
+<span class="tag">学級通信 第47号</span>
+<h1>スマホでひと文字、お正月の漢字</h1>
+<p>漢字トラベルは、漢字の読みや書きを練習しながら、東海道の宿場町をめぐる教材です。旅の途中では、宿場の絵や漫画も楽しめます。</p>
+<p>今回は保護者のみなさんにも、「書く」をひと足先に体験していただけるミニ版を用意しました。お正月にちなんだ「松（まつ）」「福（ふく）」「祝（いわう）」から一字選んで、画面のマスに指で書いてみてください。まずは「松」から。書き直したくなったら「消す」を押せば、何度でも試せます。</p>
+
+<section class="try" aria-label="書く体験">
+ <div class="picks" role="group" aria-label="書く字をえらぶ">
+  <button class="pick" type="button" data-k="松" data-y="まつ" aria-pressed="true"><b>松</b><span>まつ</span></button>
+  <button class="pick" type="button" data-k="福" data-y="ふく" aria-pressed="false"><b>福</b><span>ふく</span></button>
+  <button class="pick" type="button" data-k="祝" data-y="いわう" aria-pressed="false"><b>祝</b><span>いわう</span></button>
+ </div>
+ <p class="yomi">読み：<strong id="yomi">まつ</strong></p>
+ <div class="boxwrap" id="wrap">
+  <div class="guide"></div>
+  <div class="sample" id="sample" aria-hidden="true">松</div>
+  <canvas id="cv" aria-label="ここに指で書きます"></canvas>
+ </div>
+ <div class="btns">
+  <button type="button" class="main" id="clear">消す</button>
+  <button type="button" id="toggle" aria-pressed="true">見本を消す</button>
+ </div>
+ <p class="note">マスの中だけで書けます。マスの外は、いつもどおりスクロールできます。</p>
+</section>
+
+<footer>このページは体験専用です。登録は不要で、書いた字や結果は送信・保存されません。漢字トラベル本体の学習記録やコインにも関係ありません。</footer>
+</main>
+<script>
+(function(){
+ var cv=document.getElementById('cv'),ctx=cv.getContext('2d'),wrap=document.getElementById('wrap');
+ var sample=document.getElementById('sample'),yomi=document.getElementById('yomi'),toggle=document.getElementById('toggle');
+ var strokes=[],cur=null,size=0,dpr=1;
+ function fit(){
+  var r=wrap.getBoundingClientRect();size=r.width;dpr=Math.max(1,Math.min(3,window.devicePixelRatio||1));
+  cv.width=Math.round(size*dpr);cv.height=Math.round(size*dpr);
+  sample.style.fontSize=Math.round(size*0.78)+'px';
+  redraw();
+ }
+ function lw(){return Math.max(6,size*0.035)}
+ function redraw(){
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,size,size);
+  ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#222';ctx.fillStyle='#222';ctx.lineWidth=lw();
+  for(var i=0;i<strokes.length;i++)drawStroke(strokes[i]);
+ }
+ function drawStroke(s){
+  if(!s.length)return;
+  if(s.length===1){ctx.beginPath();ctx.arc(s[0][0]*size,s[0][1]*size,lw()/2,0,Math.PI*2);ctx.fill();return}
+  ctx.beginPath();ctx.moveTo(s[0][0]*size,s[0][1]*size);
+  for(var i=1;i<s.length;i++)ctx.lineTo(s[i][0]*size,s[i][1]*size);
+  ctx.stroke();
+ }
+ function pt(e){var r=cv.getBoundingClientRect();return[Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),Math.min(1,Math.max(0,(e.clientY-r.top)/r.height))]}
+ var pid=null;
+ cv.addEventListener('pointerdown',function(e){
+  if(pid!==null)return;pid=e.pointerId;e.preventDefault();
+  try{cv.setPointerCapture(pid)}catch(x){}
+  cur=[pt(e)];strokes.push(cur);redraw();
+ });
+ cv.addEventListener('pointermove',function(e){
+  if(e.pointerId!==pid||!cur)return;e.preventDefault();
+  var evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];
+  for(var i=0;i<evs.length;i++)cur.push(pt(evs[i]));
+  redraw();
+ });
+ function end(e){if(e.pointerId!==pid)return;pid=null;cur=null}
+ cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);cv.addEventListener('lostpointercapture',end);
+ cv.addEventListener('touchstart',function(e){e.preventDefault()},{passive:false});
+ cv.addEventListener('touchmove',function(e){e.preventDefault()},{passive:false});
+ document.getElementById('clear').addEventListener('click',function(){strokes=[];cur=null;redraw()});
+ toggle.addEventListener('click',function(){
+  var on=sample.classList.toggle('off');
+  toggle.textContent=on?'見本を出す':'見本を消す';toggle.setAttribute('aria-pressed',on?'false':'true');
+ });
+ var picks=document.querySelectorAll('.pick');
+ for(var i=0;i<picks.length;i++)picks[i].addEventListener('click',function(){
+  for(var j=0;j<picks.length;j++)picks[j].setAttribute('aria-pressed','false');
+  this.setAttribute('aria-pressed','true');
+  sample.textContent=this.getAttribute('data-k');yomi.textContent=this.getAttribute('data-y');
+  strokes=[];cur=null;redraw();
+ });
+ var t;function later(){clearTimeout(t);t=setTimeout(fit,60)}
+ window.addEventListener('resize',later);window.addEventListener('orientationchange',later);
+ if(window.ResizeObserver)new ResizeObserver(later).observe(wrap);
+ fit();
+})();
+</script>
+</body>
+</html>
